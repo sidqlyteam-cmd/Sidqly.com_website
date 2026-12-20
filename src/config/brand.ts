@@ -3,14 +3,20 @@ export const brand = {
   tagline: "Verified giving. Protected dignity. Clear impact.",
   positioning: "Sidqly is a premium global Islamic operating platform for verified giving, manual payment review, proof approval, and dignity-safe impact updates. We help organizations manage Zakat, Qurbani, Ramadan, and community aid with board-ready reporting.",
   domain: "https://www.sidqly.com",
-  email: "sidqly.team@gmail.com",
-  inquiryEmail: "sidqly.team@gmail.com",
+  email: "team@sidqly.com",
+  inquiryEmail: "team@sidqly.com",
+  contactUrl: "/contact",
   calendlyUrl: "/purchase#inquiry",
   inquiryFormUrl: "/purchase#inquiry",
+  // Internal FormSubmit endpoints — routes all web forms to the private inbox.
+  // Tip: Replace the target below with your FormSubmit activation hash string
+  // (from FormSubmit's confirmation email) to hide the inbox even in JS bundles.
+  formSubmitAjaxUrl: "https://formsubmit.co/ajax/sidqly.team@gmail.com",
+  formSubmitActionUrl: "https://formsubmit.co/sidqly.team@gmail.com",
   links: {
     calendly: "/purchase#inquiry",
     inquiryForm: "/purchase#inquiry",
-    emailInquiry: "mailto:sidqly.team@gmail.com?subject=Sidqly%20Organization%20Inquiry"
+    emailInquiry: "/contact"
   },
   payment: {
     method: "Shared after plan confirmation",

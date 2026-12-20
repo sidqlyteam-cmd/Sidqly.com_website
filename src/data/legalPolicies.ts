@@ -308,14 +308,14 @@ export const legalPolicies: LegalPolicy[] = [
         title: "2. Refund Eligibility",
         content: [
           "14-Day Refund Window: New subscriptions purchased through Paddle are eligible for a full refund within 14 calendar days of the initial payment if the platform does not meet your organization's operational needs.",
-          "How to Request a Refund: Email sidqly.team@gmail.com with your organization name, registered email, and Paddle transaction or invoice number.",
+          "How to Request a Refund: Submit a message via our Contact Form (https://www.sidqly.com/contact) with your organization name, registered email, and Paddle transaction or invoice number.",
           "Prepaid Usage & Custom Engineering: Consumed prepaid SMS/AI usage packs or completed custom migration/engineering services are non-refundable once delivered."
         ],
         isList: true
       },
       {
         title: "Billing Support",
-        content: "For any refund, cancellation, or invoice adjustment inquiries, contact sidqly.team@gmail.com and our billing team will respond within 1–2 business days.",
+        content: "For any refund, cancellation, or invoice adjustment inquiries, reach out via our Contact Form (https://www.sidqly.com/contact) and our billing team will respond within 1–2 business days.",
         isAlert: true
       }
     ]

@@ -43,9 +43,9 @@ const AskSidqly: React.FC = () => {
           <div className="grid md:grid-cols-2 gap-8">
              <div className="bg-gradient-to-b from-emerald-50 via-teal-50 to-white border border-emerald-200 text-slate-900 p-10 rounded-3xl text-center flex flex-col items-center shadow-sm">
                 <MessageCircle className="text-sidqly-green-soft mb-6" size={40} />
-                <h4 className="text-xl font-bold mb-4">Direct Email</h4>
+                <h4 className="text-xl font-bold mb-4">Contact Support</h4>
                 <p className="text-gray-400 text-sm mb-8 leading-relaxed">For specific queries, partnerships, or billing questions.</p>
-                <a href={`mailto:${brand.email}`} className="text-sidqly-green-soft font-bold hover:underline">{brand.email}</a>
+                <a href="/contact" className="text-sidqly-green-soft font-bold hover:underline">Open Contact Form →</a>
              </div>
              <div className="bg-sidqly-green-emerald text-white p-10 rounded-3xl text-center flex flex-col items-center">
                 <FileText className="mb-6" size={40} />

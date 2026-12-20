@@ -77,8 +77,8 @@ const PressReleases: React.FC = () => {
              <p className="text-slate-600 mb-6 max-w-lg mx-auto">
                 For press inquiries, quotes, or to request access to the Sidqly platform for review purposes, please contact our communications team.
              </p>
-             <a href={`mailto:${brand.email}`} className="inline-block bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4 rounded-xl font-bold shadow-md transition-all">
-                Email {brand.email}
+             <a href="/contact" className="inline-block bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4 rounded-xl font-bold shadow-md transition-all">
+                Contact Communications Team
              </a>
           </div>
 

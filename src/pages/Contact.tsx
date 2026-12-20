@@ -35,7 +35,7 @@ const Contact: React.FC = () => {
     };
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/sidqly.team@gmail.com', {
+      const response = await fetch(brand.formSubmitAjaxUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -55,7 +55,7 @@ const Contact: React.FC = () => {
       try {
         const form = document.createElement('form');
         form.method = 'POST';
-        form.action = 'https://formsubmit.co/sidqly.team@gmail.com';
+        form.action = brand.formSubmitActionUrl;
         form.style.display = 'none';
         Object.entries(payload).forEach(([k, v]) => {
           const input = document.createElement('input');
@@ -68,7 +68,7 @@ const Contact: React.FC = () => {
         form.submit();
       } catch {
         setStatus('error');
-        setErrorMessage('Could not send message. Please email sidqly.team@gmail.com directly.');
+        setErrorMessage('Could not send message right now. Please try submitting the form again in a moment.');
       }
     }
   };
@@ -112,7 +112,7 @@ const Contact: React.FC = () => {
             </span>
             <h1 className="text-3xl md:text-5xl font-extrabold text-sidqly-navy mb-6">Contact the Sidqly Team</h1>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Send us a message below—all inquiries go directly to <span className="font-semibold text-sidqly-navy">sidqly.team@gmail.com</span> and are answered within 24 hours.
+              Send us a message below—all inquiries go securely to our team and are answered within 24 hours.
             </p>
           </div>
 
@@ -126,7 +126,7 @@ const Contact: React.FC = () => {
                   </div>
                   <h2 className="text-2xl font-extrabold text-sidqly-navy mb-3">Message Sent!</h2>
                   <p className="text-gray-600 text-sm max-w-md mx-auto mb-6 leading-relaxed">
-                    JazakAllah Khair for reaching out. Your query has been sent to <strong>sidqly.team@gmail.com</strong> and our team will reply to <strong>{formData.email}</strong> within 24 business hours.
+                    JazakAllah Khair for reaching out. Your query has been securely delivered to our team and we will reply to <strong>{formData.email}</strong> within 24 business hours.
                   </p>
                   <button
                     type="button"
@@ -278,14 +278,14 @@ const Contact: React.FC = () => {
                     <Mail size={22} />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-sidqly-navy mb-1">Direct Email</h3>
-                    <p className="text-gray-600 text-xs mb-3 leading-relaxed">For support, billing, refunds, or partnership discussions.</p>
+                    <h3 className="text-lg font-bold text-sidqly-navy mb-1">Secure Message Form</h3>
+                    <p className="text-gray-600 text-xs mb-3 leading-relaxed">For support, billing, refunds, or partnership discussions—use the form on the left and our team will reply within 24 business hours.</p>
                     <a
-                      href={`mailto:${brand.email}`}
-                      onClick={() => trackEvent('contact_submit', { cta_source: 'contact_page_email' })}
+                      href="#top"
+                      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                       className="text-sidqly-green-emerald font-bold text-sm hover:underline"
                     >
-                      {brand.email} →
+                      Send a Message →
                     </a>
                   </div>
                 </div>

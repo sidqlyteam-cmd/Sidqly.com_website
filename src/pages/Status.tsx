@@ -47,7 +47,7 @@ const Status: React.FC = () => {
 
           <div className="text-center">
              <p className="text-gray-400 text-sm italic">
-                Need immediate help? Please email <a href={`mailto:${brand.email}`} className="text-sidqly-green-emerald font-bold hover:underline">{brand.email}</a>
+                Need immediate help? Use our <a href="/contact" className="text-sidqly-green-emerald font-bold hover:underline">Contact Form</a>.
              </p>
           </div>
         </div>

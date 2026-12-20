@@ -48,7 +48,7 @@ const Purchase: React.FC = () => {
     },
     {
       question: "What is your refund and cancellation policy?",
-      answer: "You can cancel anytime before your next renewal. New Paddle subscriptions are covered by a 14-day refund window. Email sidqly.team@gmail.com for any billing or invoice support."
+      answer: "You can cancel anytime before your next renewal. New Paddle subscriptions are covered by a 14-day refund window. Submit a message via our Contact Form for any billing or invoice support."
     }
   ];
 
@@ -89,7 +89,7 @@ const Purchase: React.FC = () => {
                     </div>
                     <div className="flex items-center gap-2">
                        <Check size={16} className="text-sidqly-green-emerald shrink-0" />
-                       <span>Direct inquiry sent to sidqly.team@gmail.com</span>
+                       <span>Direct inquiry sent securely to our onboarding team</span>
                     </div>
                     <div className="flex items-center gap-2">
                        <Check size={16} className="text-sidqly-green-emerald shrink-0" />
@@ -196,10 +196,10 @@ const Purchase: React.FC = () => {
           <div className="text-center">
              <h2 className="text-2xl font-bold text-sidqly-navy mb-6">Need Immediate Assistance?</h2>
              <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
-               If you have urgent questions or want a direct consultation, our operations team is available at <span className="font-semibold text-sidqly-navy">sidqly.team@gmail.com</span>.
+               If you have urgent questions or want a direct consultation, reach out through our secure contact form.
              </p>
-             <a href="mailto:sidqly.team@gmail.com" className="bg-white border border-gray-200 text-sidqly-navy px-8 py-4 rounded-xl font-bold hover:bg-gray-50 transition-all inline-flex items-center gap-2 shadow-sm">
-                <Mail size={18} /> Email sidqly.team@gmail.com
+             <a href="/contact" className="bg-white border border-gray-200 text-sidqly-navy px-8 py-4 rounded-xl font-bold hover:bg-gray-50 transition-all inline-flex items-center gap-2 shadow-sm">
+                <Mail size={18} /> Contact Our Team
              </a>
           </div>
         </div>

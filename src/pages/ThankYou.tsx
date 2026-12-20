@@ -57,9 +57,9 @@ const ThankYou: React.FC<{ type?: 'demo' | 'contact' | 'pricing' }> = ({ type })
                 <Calendar className="mx-auto mb-3 text-gray-300 group-hover:text-sidqly-green-emerald transition-colors" />
                 <div className="text-xs font-bold text-gray-400 uppercase tracking-widest">Organization Inquiry</div>
              </a>
-             <a href={`mailto:${brand.email}`} className="p-6 bg-white rounded-2xl border border-gray-50 text-center group">
+             <a href="/contact" className="p-6 bg-white rounded-2xl border border-gray-50 text-center group">
                 <MessageSquare className="mx-auto mb-3 text-gray-300 group-hover:text-sidqly-green-emerald transition-colors" />
-                <div className="text-xs font-bold text-gray-400 uppercase tracking-widest">Email Us</div>
+                <div className="text-xs font-bold text-gray-400 uppercase tracking-widest">Contact Form</div>
              </a>
           </div>
         </div>

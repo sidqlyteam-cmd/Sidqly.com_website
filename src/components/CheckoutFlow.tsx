@@ -15,6 +15,7 @@ import {
   type PlanKey,
 } from '../data/paddleCatalog';
 import { trackEvent } from '../lib/analytics';
+import { brand } from '../config/brand';
 
 declare global {
   interface Window {
@@ -73,7 +74,7 @@ export const CheckoutFlow: React.FC<CheckoutFlowProps> = ({
       'Total Due': `$${totalAmount}/${billingCycle === 'annual' ? 'yr' : 'mo'}`,
     };
 
-    const res = await fetch('https://formsubmit.co/ajax/sidqly.team@gmail.com', {
+    const res = await fetch(brand.formSubmitAjaxUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -139,7 +140,7 @@ export const CheckoutFlow: React.FC<CheckoutFlowProps> = ({
       setStatus(paymentMode === 'paddle' ? 'paddle_pending' : 'success');
     } catch {
       setStatus('error');
-      setErrorMsg('Could not submit your order automatically. Please email sidqly.team@gmail.com.');
+      setErrorMsg('Could not submit your order automatically. Please use our Contact Form at /contact.');
     }
   };
 

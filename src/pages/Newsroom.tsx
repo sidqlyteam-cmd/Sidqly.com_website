@@ -118,7 +118,7 @@ const Newsroom: React.FC = () => {
                 <div className="bg-gradient-to-br from-emerald-50 via-teal-50 to-white border border-emerald-200 text-slate-900 p-6 rounded-2xl shadow-sm">
                     <h3 className="font-bold text-lg mb-4 text-slate-900 border-b border-slate-200 pb-2">Media & Press</h3>
                     <p className="text-sm text-slate-600 mb-4">For media inquiries, interview requests, or partnership discussions, please reach out to our team.</p>
-                    <a href={`mailto:${brand.email}`} className="block text-center bg-emerald-600 text-white px-4 py-3 rounded-xl font-bold hover:bg-emerald-700 transition-colors shadow-sm">
+                    <a href="/contact" className="block text-center bg-emerald-600 text-white px-4 py-3 rounded-xl font-bold hover:bg-emerald-700 transition-colors shadow-sm">
                        Contact Press Team
                     </a>
                  </div>

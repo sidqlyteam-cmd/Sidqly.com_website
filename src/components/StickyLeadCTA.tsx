@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { brand } from '../config/brand';
 import { FileText, Mail, X } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 
@@ -32,12 +31,12 @@ const StickyLeadCTA: React.FC = () => {
             >
               <FileText size={15} /> Fill Inquiry Form
             </Link>
-            <a
-              href={`mailto:${brand.email}`}
+            <Link
+              to="/contact"
               className="flex items-center justify-center gap-2 w-full text-sidqly-green-deep hover:text-sidqly-green-emerald font-bold text-xs py-1"
             >
-              <Mail size={14} /> Email team
-            </a>
+              <Mail size={14} /> Contact team
+            </Link>
           </div>
         </div>
       </div>

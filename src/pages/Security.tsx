@@ -99,7 +99,7 @@ const Security: React.FC = () => {
             </p>
             <div className="flex flex-wrap justify-center gap-4">
                <a href={brand.calendlyUrl} className="bg-emerald-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-emerald-700 transition-all shadow-md">Organization Inquiry</a>
-               <a href={`mailto:${brand.email}`} className="border border-slate-200 text-slate-800 bg-white px-8 py-4 rounded-xl font-bold hover:bg-slate-50 transition-all shadow-sm">Email the team</a>
+               <a href="/contact" className="border border-slate-200 text-slate-800 bg-white px-8 py-4 rounded-xl font-bold hover:bg-slate-50 transition-all shadow-sm">Contact Security Team</a>
             </div>
          </div>
       </section>

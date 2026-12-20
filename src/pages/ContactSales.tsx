@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import SEO from '../components/SEO';
 import { trackEvent } from '../lib/analytics';
+import { brand } from '../config/brand';
 import { generateBreadcrumbSchema } from '../lib/schema';
 import { CheckCircle2, Shield, Globe, Award } from 'lucide-react';
 import { tokens } from '../design/tokens';
@@ -64,7 +65,7 @@ const ContactSales: React.FC = () => {
     };
 
     try {
-      await fetch('https://formsubmit.co/ajax/sidqly.team@gmail.com', {
+      await fetch(brand.formSubmitAjaxUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

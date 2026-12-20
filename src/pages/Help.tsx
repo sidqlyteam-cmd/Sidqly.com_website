@@ -77,8 +77,8 @@ const Help: React.FC = () => {
                       Our support team is available to help organizations with specific implementation questions, data migration, and training.
                    </p>
                    <div className="space-y-4">
-                      <a href={`mailto:${brand.email}`} className="flex items-center gap-3 font-bold text-sidqly-green-soft hover:underline">
-                         <MessageCircle size={20} /> Email Support: {brand.email}
+                      <a href="/contact" className="flex items-center gap-3 font-bold text-sidqly-green-soft hover:underline">
+                         <MessageCircle size={20} /> Contact Support Form
                       </a>
                       <a href={brand.calendlyUrl} className="flex items-center gap-3 font-bold text-sidqly-green-soft hover:underline">
                          <HelpCircle size={20} /> Book Support Call

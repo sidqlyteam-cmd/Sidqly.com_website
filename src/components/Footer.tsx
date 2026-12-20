@@ -75,13 +75,13 @@ const Footer: React.FC = () => {
               >
                 <FileText size={18} /> Organization Inquiry Form
               </Link>
-              <a
-                href={`mailto:${brand.email}`}
-                onClick={() => trackEvent('contact_submit', { cta_source: 'footer_links_email' })}
+              <Link
+                to={getLocalizedPath('/contact')}
+                onClick={() => trackEvent('contact_submit', { cta_source: 'footer_links_contact' })}
                 className="flex items-center gap-2.5 text-sidqly-green-deep hover:text-sidqly-green-emerald transition-colors text-sm font-bold"
               >
-                <Mail size={18} /> {brand.email}
-              </a>
+                <Mail size={18} /> Contact Support Form
+              </Link>
             </div>
           </div>
 

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Send, CheckCircle2, AlertCircle, Building2, User, Mail, Phone, Globe, MessageSquare } from 'lucide-react';
 import { trackEvent } from '../lib/analytics';
+import { brand } from '../config/brand';
 
 interface InquiryFormProps {
   initialPlan?: string;
@@ -59,7 +60,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ initialPlan = 'Starter
     };
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/sidqly.team@gmail.com', {
+      const response = await fetch(brand.formSubmitAjaxUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -85,7 +86,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ initialPlan = 'Starter
       // If network/CORS blocks ajax, fallback to direct form submission
       const form = document.createElement('form');
       form.method = 'POST';
-      form.action = 'https://formsubmit.co/sidqly.team@gmail.com';
+      form.action = brand.formSubmitActionUrl;
       form.style.display = 'none';
 
       Object.entries(payload).forEach(([k, v]) => {
@@ -117,7 +118,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ initialPlan = 'Starter
           JazakAllah Khair! Inquiry Received
         </h3>
         <p className="text-gray-600 max-w-lg mx-auto text-sm md:text-base leading-relaxed mb-6">
-          Thank you for reaching out. We have sent your inquiry to our operations team at <span className="font-semibold text-sidqly-navy">sidqly.team@gmail.com</span>. We will review your organization's workflow needs and get back to you within 24 hours.
+          Thank you for reaching out. Your inquiry has been securely sent to our operations team. We will review your organization's workflow needs and get back to you within 24 hours.
         </p>
         <div className="bg-sidqly-ivory p-4 rounded-2xl max-w-md mx-auto text-xs text-gray-500 border border-gray-100">
           Selected Plan: <strong className="text-emerald-800">{formData.plan}</strong> &bull; Organization: <strong className="text-sidqly-navy">{formData.organizationName || 'Your Organization'}</strong>
@@ -142,7 +143,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ initialPlan = 'Starter
           Start Your Organization Setup
         </h3>
         <p className="text-gray-500 text-sm leading-relaxed">
-          Tell us about your organization and preferred plan. Inquiries are sent directly to <span className="text-sidqly-navy font-semibold">sidqly.team@gmail.com</span> and reviewed by our onboarding team.
+          Tell us about your organization and preferred plan. Inquiries are sent securely to our onboarding team and answered within 24 hours.
         </p>
       </div>
 
@@ -395,7 +396,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ initialPlan = 'Starter
             ) : (
               <>
                 <Send size={16} />
-                <span>Submit Inquiry to sidqly.team@gmail.com</span>
+                <span>Submit Organization Inquiry</span>
               </>
             )}
           </button>
