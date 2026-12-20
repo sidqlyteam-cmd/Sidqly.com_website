@@ -50,7 +50,7 @@ const SEO: React.FC<SEOProps> = ({
   }
 
   const fullTitle = title
-    ? (title.includes(`| ${brand.name}`) ? title : `${title} | ${brand.name}`)
+    ? (title.toLowerCase().includes(brand.name.toLowerCase()) ? title : `${title} | ${brand.name}`)
     : `${brand.name} | Verified Giving & Protected Dignity`;
 
   let rawPath = canonical ? getRawPath(canonical) : '/';

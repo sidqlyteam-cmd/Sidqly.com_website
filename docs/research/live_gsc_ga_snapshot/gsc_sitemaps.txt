@@ -1,0 +1,80 @@
+URL: https://search.google.com/search-console/sitemaps?resource_id=sc-domain:sidqly.com
+TITLE: Sitemaps
+
+help_outline
+Help
+manage_accounts
+User settings
+	
+notifications
+Messages
+19
+
+home
+Overview
+lightbulb_2
+Insights
+trending_up
+Performance
+keyboard_arrow_down
+search
+URL inspection
+Indexing
+keyboard_arrow_up
+file_copy
+Pages
+account_tree
+Sitemaps
+visibility_off
+Removals
+Experience
+keyboard_arrow_up
+speed
+Core web vitals
+lock
+HTTPS
+Enhancements
+keyboard_arrow_up
+layers
+Breadcrumbs
+Security & Manual Actions
+keyboard_arrow_down
+link_2
+Links
+trophy
+Achievements
+settings
+Settings
+feedback
+Submit feedback
+info
+About Search Console
+PrivacyTerms
+Sitemaps
+Add a new sitemap
+Enter sitemap URL
+SUBMIT
+Submitted sitemaps
+
+Sitemap
+	Type
+	Submitted
+	Last read
+	Status
+	
+Discovered pages	
+Discovered videos	
+https://www.sidqly.com/sitemap.xml	Sitemap	29 Oct 2026	12 Dec 2026	Success	368	0	
+https://sidqly.com/sitemap-ai.xml	Sitemap	27 Aug 2026	16 Dec 2026	Success	57	0	
+https://sidqly.com/sitemap.xml	Sitemap index	9 Jul 2026	9 Jul 2026	Success	57	0	
+https://sidqly.com/sitemap	Unknown	14 Jun 2026	16 Jun 2026	1 error	0	0	
+Rows per page:
+5
+10
+25
+50
+100
+250
+500
+1-4 of 4
+

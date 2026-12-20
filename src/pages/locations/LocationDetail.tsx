@@ -117,7 +117,7 @@ const LocationDetail: React.FC = () => {
         canonical={
           location.canonicalPath || `/locations/${location.slug}`
         }
-        noindex={false}
+        noindex={location.pageType === 'city'}
         schema={
           location.priorityTier === 1
             ? schema

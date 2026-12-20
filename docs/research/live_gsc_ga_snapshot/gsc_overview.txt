@@ -1,0 +1,143 @@
+URL: https://search.google.com/search-console?resource_id=sc-domain:sidqly.com
+TITLE: Overview
+
+help_outline
+Help
+manage_accounts
+User settings
+	
+notifications
+Messages
+19
+
+home
+Overview
+lightbulb_2
+Insights
+trending_up
+Performance
+keyboard_arrow_down
+search
+URL inspection
+Indexing
+keyboard_arrow_up
+file_copy
+Pages
+account_tree
+Sitemaps
+visibility_off
+Removals
+Experience
+keyboard_arrow_up
+speed
+Core web vitals
+lock
+HTTPS
+Enhancements
+keyboard_arrow_up
+layers
+Breadcrumbs
+Security & Manual Actions
+keyboard_arrow_down
+link_2
+Links
+trophy
+Achievements
+settings
+Settings
+feedback
+Submit feedback
+info
+About Search Console
+PrivacyTerms
+Overview
+lightbulb_outline
+Get insights into your site's Search performance
+chevron_right
+Explore your insights
+Performance
+chevron_right
+Full report
+4 total web search clicks
+19/09/2026
+30/09/2026
+12/10/2026
+24/10/2026
+04/11/2026
+15/11/2026
+26/11/2026
+08/12/2026
+3
+2
+1
+0
+Recommendations
+
+feedback
+Send feedback
+lightbulb
+A query recently got fewer impressions than usual
+Check this query's performance to investigate further
+management atiyat box
+arrow_downward
+100%
+Check query performance
+thumb_up_filled
+thumb_up
+thumb_down_filled
+thumb_down
+Indexing
+chevron_right
+Full report
+1,827 not indexed pages
+56 indexed pages
+21/09/2026
+02/10/2026
+13/10/2026
+24/10/2026
+04/11/2026
+15/11/2026
+26/11/2026
+07/12/2026
+2.3k
+1.5k
+750
+0
+Experience
+Type		Good	Needs improvement	Poor	Trend	
+
+Core web vitals
+	
+Mobile
+Desktop
+	
+No data
+No data
+	
+No data
+No data
+	
+No data
+No data
+	
+		HTTPS		Non-HTTPS		
+
+HTTPS
+		
+27
+		
+0
+	
+	
+chevron_right
+Enhancements
+Type	Valid	Invalid	Trend	
+
+Breadcrumbs
+	
+19
+	
+1
+	
+	
+chevron_right

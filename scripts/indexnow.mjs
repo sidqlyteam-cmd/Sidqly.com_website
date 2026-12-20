@@ -75,7 +75,12 @@ async function runIndexNow() {
     const content = fs.readFileSync(sitemapPath, 'utf8');
     const matches = [...content.matchAll(/<loc>(https:\/\/www\.sidqly\.com[^<]*)<\/loc>/g)];
     for (const match of matches) {
-      currentUrls.push(match[1].trim());
+      const url = match[1].trim();
+      // Never submit non-HTML files (.md, .txt) or city doorway pages to Bing IndexNow
+      if (url.endsWith('.md') || url.endsWith('.txt') || url.includes('-islamic-charity-software')) {
+        continue;
+      }
+      currentUrls.push(url);
     }
   }
 

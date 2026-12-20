@@ -17,7 +17,7 @@ const QiblaDirectionPage: React.FC = () => {
     },
     {
       q: "What direction is the Qibla in the United States, UK, and Europe?",
-      a: "From North America (USA and Canada), the Qibla is generally towards the East-Northeast (around 50° to 65° from True North via the Great Circle route). From the UK and Western Europe, the Qibla is towards the Southeast (approximately 118° to 135°). From South Asia (Pakistan, India), the Qibla faces West-Northwest (around 260° to 275°)."
+      a: "From North America (USA and Canada), the Qibla is generally towards the East-Northeast (around 50° to 65° from True North via the Great Circle route, e.g. New York ~58.5° ENE, Toronto ~54.6° NE). From the UK and Western Europe, the Qibla is towards the East-Southeast to Southeast (e.g. London ~119° ESE). From South Asia (Pakistan and India), the Qibla faces West to West-Southwest (e.g. Islamabad ~256° WSW, Lahore ~260° W, Karachi ~268° W, Delhi ~267° W, Mumbai ~280° W). From Southeast Asia (Jakarta ~295° WNW, Kuala Lumpur ~293° WNW) and Australia (Sydney ~278° W, Perth ~295° WNW)."
     },
     {
       q: "How can I find the prayer direction without a compass?",
@@ -115,7 +115,7 @@ const QiblaDirectionPage: React.FC = () => {
                   <MapPin size={18} className="text-emerald-700" /> 3. Regional Landmark Bearings
                 </h3>
                 <p className="text-gray-600 leading-relaxed text-xs">
-                  In North America, face East-Northeast (~55°). In the UK and Europe, face Southeast (~120°–130°). In Pakistan and India, face West-Northwest (~265°). In Australia, face Northwest (~290°).
+                  In North America, face East-Northeast (New York ~58.5° ENE, Toronto ~54.6° NE). In the UK and Western Europe, face East-Southeast to Southeast (London ~119° ESE). In Pakistan and India, face West to West-Southwest (Islamabad ~256° WSW, Lahore ~260° W, Karachi ~268° W, Delhi ~267° W, Mumbai ~280° W). In Australia, face West to West-Northwest (Sydney ~278° W, Perth ~295° WNW).
                 </p>
               </div>
 

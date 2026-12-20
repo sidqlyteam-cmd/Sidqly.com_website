@@ -1,0 +1,171 @@
+URL: https://analytics.google.com/analytics/web/#/a396262591p539532290/reports/intelligenthome
+TITLE: Analytics | Home
+
+ Analytics
+search
+help
+Home
+Reports
+Explore
+Advertising
+Tasks
+Admin
+Home
+Active users
+26
+100.0%
+Views
+25
+92.3%
+Event count
+77
+92.5%
+Key events
+0
+-
+On
+This card uses mostly complete data. Click to view more information.
+13Dec
+14
+15
+16
+17
+18
+19
+0
+10
+20
+30
+40
+50
+Last 7 days
+Previous period
+Peer median and range: Charity & Philanthropy
+Last 7 days
+View reports snapshot
+ACTIVE USERS IN LAST 30 MINUTES
+0
+This card uses 100% of available data. Click to view more information.
+ACTIVE USERS PER MINUTE
+COUNTRY
+	
+ACTIVE USERS
+No data available
+View real time
+Recently accessed
+
+Reports and pages that you've recently visited will appear here.
+
+Suggested for you
+Active users
+ by 
+Country ID
+This card uses 100% of available data. Click to view more information.
+COUNTRY	ACTIVE USERS
+China	26	100.0%
+Hong Kong	0	100.0%
+
+
+
+
+Last 7 days
+View countries
+Views
+ by Page title and screen class
+This card uses 100% of available data. Click to view more information.
+PAGE TITLE AND SCREEN CLASS	VIEWS
+Sidqly | Islamic Giving Operations Platform | Sidqly	3	200.0%
+25 Sidqly Modules | Amanah Operating System for Mosques & Charities | Sidqly	0	100.0%
+Accessibility | Sidqly	0	100.0%
+Ask Sidqly | Sidqly	1	-
+Dignity Safe Charity Support Explained | Sidqly	1	-
+Donor Safe Impact Reporting Explained | Sidqly	1	-
+How To Create A Charity Reporting System | Sidqly	1	-
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Last 7 days
+View pages and screens
+Sessions
+ by 
+Session primary channel group (Default channel group)
+This card uses 100% of available data. Click to view more information.
+SESSION PRIMARY CHANNEL GROUP (DEFAULT CHANNEL GROUP)	SESSIONS
+Direct	25	92.3%
+Unassigned	1	-
+
+
+
+
+Last 7 days
+View traffic acquisition
+Key events
+ by Platform
+This card uses 100% of available data. Click to view more information.
+No data available
+Last 7 days
+View tech details
+Sessions
+ by Session source/medium
+This card uses 100% of available data. Click to view more information.
+SESSION SOURCE/MEDIUM	SESSIONS
+(direct) / (none)	25	92.3%
+
+
+Last 7 days
+Active users
+ by First user source / medium
+This card uses 100% of available data. Click to view more information.
+FIRST USER SOURCE / MEDIUM	ACTIVE USERS
+(direct) / (none)	26	100.0%
+
+
+Last 7 days
+Active users
+ by Town/City
+This card uses 100% of available data. Click to view more information.
+TOWN/CITY	ACTIVE USERS
+Shanghai	5	400.0%
+Chongqing	1	0.0%
+Guangzhou	1	0.0%
+Hangzhou	2	-
+Beijing	1	-
+Changsha	1	-
+Chengdu	0	100.0%
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Last 7 days
+View cities
+Insights and recommendations
+View all insights
+
+Your insights will appear here soon.
+
+In the meantime, you can create new custom insights to monitor your most important metrics.Learn more
+
+See suggested insights
+©2026 Google | Analytics home | Terms of Service | Privacy policy | 
+Send feedback

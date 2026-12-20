@@ -48,8 +48,8 @@ export const useCases: UseCaseData[] = [
       'Dignity-safe proof approval before donors receive updates.',
       'Instant, structured reports for mosque boards.'
     ],
-    relevantModules: ['zakat-module', 'campaigns-module', 'qurbani-module', 'ramadan-module', 'reporting-module'],
-    relatedResources: ['/resources/eid-giving', '/resources/ramadan-giving'],
+    relevantModules: ['atiyat-box-management', 'manual-payment-review', 'zakat-fund-separation', 'ramadan-meals-rations', 'qurbani-lifecycle', 'reports-board-packs'],
+    relatedResources: ['/resources/how-to-manage-zakat-requests', '/resources/eid-giving', '/resources/ramadan-giving'],
     relatedIslamicTools: ['/islamic-calendar', '/ramadan-planner'],
     proofPrivacyBoundary: [
       'Names and faces of beneficiaries are blurred or redacted.',
@@ -70,13 +70,17 @@ export const useCases: UseCaseData[] = [
       {
         question: 'Can we manage both Zakat and general donations?',
         answer: 'Yes, Sidqly helps you logically separate Zakat from general Sadaqah to maintain operational integrity.'
+      },
+      {
+        question: 'How does Sidqly track mosque cash box (Atiyat) and Friday Jummah donations?',
+        answer: 'Sidqly includes dedicated Atiyat box management and manual payment review workflows so two trustees can verify cash counts, upload bank deposit slips, and issue official mosque donation receipts with a full audit trail.'
       }
     ],
     seo: {
       title: 'Mosque Donation Management Software | Sidqly',
-      description: 'Streamline mosque charity operations, Zakat tracking, Ramadan distribution, and Qurbani management with Sidqly.',
+      description: 'Track mosque donations, Friday Atiyat cash boxes, Zakat separation, Ramadan rations, and Qurbani shares in one audit-ready masjid platform.',
       focusKeyword: 'mosque donation management',
-      secondaryKeywords: ['masjid charity operations', 'Islamic giving platform for mosques', 'mosque Zakat tracking', 'mosque Ramadan distribution', 'mosque Qurbani management'],
+      secondaryKeywords: ['mosque donation', 'masjid charity operations', 'Atiyat box management', 'mosque Zakat tracking', 'mosque Ramadan distribution', 'mosque Qurbani management'],
       canonical: 'https://www.sidqly.com/use-cases/mosques'
     }
   },
@@ -230,13 +234,21 @@ export const useCases: UseCaseData[] = [
       {
         question: 'Can we track shares for both small and large animals?',
         answer: 'Yes, the workflow allows you to allocate and track individual small animals or specific shares of larger animals.'
+      },
+      {
+        question: 'How does Sidqly handle Eid ul Adha and Qurbani donation verification?',
+        answer: 'Every Eid donation enters Sidqly’s Manual Payment Review queue where finance staff match bank transfers or cash receipts to specific Qurbani shares before assigning them to field slaughter vendors.'
+      },
+      {
+        question: 'Can donors receive verified Qurbani completion certificates automatically?',
+        answer: 'Yes. Once your field vendor confirms slaughter and your team approves dignity-safe distribution proof, Sidqly generates personalized Qurbani certificates with verification codes for every donor.'
       }
     ],
     seo: {
-      title: 'Qurbani Campaign Management Software for Islamic Giving Teams',
-      description: 'Manage Qurbani donor records, payment proof, animal shares, slaughter confirmation, distribution proof, donor updates, and reporting with Sidqly.',
+      title: 'Qurbani Campaign & Eid Donation Management Software | Sidqly',
+      description: 'Manage Qurbani & Eid donations, animal share allocation, vendor slaughter tracking, dignity-safe distribution proof, and automated donor certificates with Sidqly.',
       focusKeyword: 'Qurbani campaign management software',
-      secondaryKeywords: ['Qurbani tracking', 'Eid ul Adha logistics', 'Qurbani certificates', 'Qurbani vendor tracking', 'Qurbani payment proof'],
+      secondaryKeywords: ['eid donation', 'Qurbani tracking', 'Eid ul Adha logistics', 'Qurbani certificates', 'Qurbani vendor tracking', 'Qurbani payment proof'],
       canonical: 'https://www.sidqly.com/use-cases/qurbani-organizers'
     }
   },

@@ -31,8 +31,27 @@ const cleanRoutes = (routes) => {
     return Array.from(set).sort();
 };
 
-// 1. Blog Routes (All Core + Regional)
-const baseBlogRoutes = ['/blog', ...allBlogPosts.map(p => `/blog/${p.slug}`)];
+// Off-topic AI-SEO/LLMO meta posts excluded from XML sitemap (kept accessible with noindex,follow)
+const offTopicBlogSlugs = new Set([
+    'what-is-geo-generative-engine-optimization',
+    'what-is-llmo-for-saas-websites',
+    'how-ai-search-changes-saas-websites',
+    'how-startups-can-prepare-for-ai-search',
+    'how-to-write-faqs-for-ai-search',
+    'how-to-make-saas-content-easy-for-ai-assistants',
+    'how-to-use-schema-for-saas-seo',
+    'how-to-create-an-llms-txt-file',
+    'how-to-balance-ai-crawling-and-security',
+    'how-sidqly-prepares-public-content-for-ai-search'
+]);
+
+// 1. Blog Routes (Core + Regional, excluding off-topic SEO/LLMO filler)
+const baseBlogRoutes = [
+    '/blog',
+    ...allBlogPosts
+        .filter(p => !offTopicBlogSlugs.has(p.slug))
+        .map(p => `/blog/${p.slug}`)
+];
 const blogRoutes = cleanRoutes(baseBlogRoutes);
 
 // 2. Location Routes (Regions + Countries + Tier 1 Cities)
@@ -51,9 +70,10 @@ const useCasesRoutes = cleanRoutes(baseUseCasesRoutes);
 const baseResourcesRoutes = ['/resources', ...resources.map(r => `/resources/${r.slug}`)];
 const resourcesRoutes = cleanRoutes(baseResourcesRoutes);
 
-// 6. AEO & GEO (Answer Engine & Generative Engine Optimization) Routes
+// 6. Core Product, Islamic Utilities & Comparison HTML Routes
+// Note: /llms.txt and /*.md files are intentionally excluded from XML sitemaps
+// (Google & Bing expect canonical HTML pages in XML sitemaps; LLMs still access /llms.txt & *.md directly via robots.txt).
 const baseAeoWebRoutes = [
-    '/ai-search-readiness',
     '/what-is-sidqly',
     '/why-sidqly',
     '/how-it-works',
@@ -91,19 +111,7 @@ const baseAeoWebRoutes = [
     })
 ];
 
-const staticAiDocs = [
-    '/llms.txt',
-    '/ai-summary.md',
-    '/product-overview.md',
-    '/pricing-summary.md',
-    '/faqs-summary.md',
-    '/trust-and-safety.md',
-    '/blog-index.md',
-    '/schema-map.md'
-];
-
 const aiRoutes = cleanRoutes([
-    ...staticAiDocs,
     ...baseAeoWebRoutes
 ]);
 
@@ -118,7 +126,8 @@ const excludeSet = new Set([
     '/donor-safe-impact', '/corporate-reporting', '/zakat-fund-separation',
     '/qurbani-management-software', '/ramadan-donation-management', '/charity-request-management',
     '/vendor-fulfillment-platform', '/mosque-donation-management',
-    // Internal conversion completion pages
+    // Internal conversion completion & non-core meta pages
+    '/ai-search-readiness',
     '/thank-you', '/thank-you/demo', '/thank-you/contact', '/thank-you/pricing',
     'not-found', '*', '/:lang'
 ]);
@@ -213,21 +222,16 @@ const allMasterRoutes = Array.from(new Set([
     ...locationsRoutes
 ])).sort();
 
-const filesToWrite = [
-    { name: 'sitemap-pages.xml', content: generateUrlset(pagesRoutes) },
-    { name: 'sitemap-modules.xml', content: generateUrlset(modulesRoutes) },
-    { name: 'sitemap-use-cases.xml', content: generateUrlset(useCasesRoutes) },
-    { name: 'sitemap-resources.xml', content: generateUrlset(resourcesRoutes) },
-    { name: 'sitemap-blog.xml', content: generateUrlset(blogRoutes) },
-    { name: 'sitemap-ai.xml', content: generateUrlset(aiRoutes) },
-    { name: 'sitemap-aeo.xml', content: generateUrlset(aiRoutes) },
-    { name: 'sitemap-locations.xml', content: generateUrlset(locationsRoutes) },
-    { name: 'sitemap-geo.xml', content: generateUrlset(locationsRoutes) },
-    { name: 'sitemap.xml', content: generateUrlset(allMasterRoutes) },
-];
+// Write a single clean master sitemap.xml (no duplicate/overlapping child sitemaps)
+const masterSitemapXml = generateUrlset(allMasterRoutes);
+fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), masterSitemapXml);
+if (fs.existsSync(distDir)) {
+    fs.writeFileSync(path.join(distDir, 'sitemap.xml'), masterSitemapXml);
+}
 
-const sitemapFiles = [
-    'sitemap.xml',
+// Clean up legacy redundant/overlapping sitemap files to comply with Google & Bing best practices
+const legacySitemaps = [
+    'sitemap-index.xml',
     'sitemap-pages.xml',
     'sitemap-modules.xml',
     'sitemap-use-cases.xml',
@@ -238,26 +242,22 @@ const sitemapFiles = [
     'sitemap-locations.xml',
     'sitemap-geo.xml'
 ];
-
-const indexXml = generateIndex(sitemapFiles);
-filesToWrite.push({ name: 'sitemap-index.xml', content: indexXml });
-
-for (const f of filesToWrite) {
-    fs.writeFileSync(path.join(publicDir, f.name), f.content);
-    if (fs.existsSync(distDir)) {
-        fs.writeFileSync(path.join(distDir, f.name), f.content);
-    }
+for (const legacy of legacySitemaps) {
+    const pubFile = path.join(publicDir, legacy);
+    if (fs.existsSync(pubFile)) fs.unlinkSync(pubFile);
+    const distFile = path.join(distDir, legacy);
+    if (fs.existsSync(distFile)) fs.unlinkSync(distFile);
 }
 
 // Print statistics
 const totalUniqueUrls = allMasterRoutes.length;
 
-console.log(`Successfully generated sitemap index and ${sitemapFiles.length} child sitemaps in ${publicDir}`);
+console.log(`Successfully generated single clean sitemap.xml in ${publicDir}`);
 console.log(`Pages: ${pagesRoutes.length}`);
 console.log(`Modules: ${modulesRoutes.length}`);
 console.log(`Use Cases: ${useCasesRoutes.length}`);
 console.log(`Resources: ${resourcesRoutes.length}`);
 console.log(`Blog: ${blogRoutes.length}`);
-console.log(`AI / AEO: ${aiRoutes.length}`);
-console.log(`Locations / GEO: ${locationsRoutes.length}`);
-console.log(`Total clean unique URLs in master sitemap: ${totalUniqueUrls}`);
+console.log(`Core & Utility Routes: ${aiRoutes.length}`);
+console.log(`Locations (Regions & Countries only): ${locationsRoutes.length}`);
+console.log(`Total clean unique HTML URLs in sitemap.xml: ${totalUniqueUrls}`);

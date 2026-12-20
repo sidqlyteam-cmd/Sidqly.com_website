@@ -14,6 +14,7 @@ Disallow: /private/
 Disallow: /_next/
 Disallow: /cdn-cgi/
 
+# Explicitly allow LLM & AI documentation files
 Allow: /llms.txt
 Allow: /ai-summary.md
 Allow: /product-overview.md
@@ -23,6 +24,7 @@ Allow: /trust-and-safety.md
 Allow: /blog-index.md
 Allow: /schema-map.md
 
+# Search Engines
 User-agent: Googlebot
 Allow: /
 
@@ -35,6 +37,7 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
+# LLM & AI Search Crawlers (Full Access Enabled)
 User-agent: GPTBot
 Allow: /
 
@@ -50,6 +53,9 @@ Allow: /
 User-agent: Claude-User
 Allow: /
 
+User-agent: anthropic-ai
+Allow: /
+
 User-agent: PerplexityBot
 Allow: /
 
@@ -57,6 +63,18 @@ User-agent: Perplexity-User
 Allow: /
 
 User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: cohere-ai
 Allow: /
 
 User-agent: CCBot
@@ -69,13 +87,3 @@ User-agent: LinkedInBot
 Allow: /
 
 Sitemap: https://www.sidqly.com/sitemap.xml
-Sitemap: https://www.sidqly.com/sitemap-ai.xml
-Sitemap: https://www.sidqly.com/sitemap-aeo.xml
-Sitemap: https://www.sidqly.com/sitemap-geo.xml
-Sitemap: https://www.sidqly.com/sitemap-locations.xml
-Sitemap: https://www.sidqly.com/sitemap-blog.xml
-Sitemap: https://www.sidqly.com/sitemap-pages.xml
-Sitemap: https://www.sidqly.com/sitemap-modules.xml
-Sitemap: https://www.sidqly.com/sitemap-use-cases.xml
-Sitemap: https://www.sidqly.com/sitemap-resources.xml
-Sitemap: https://www.sidqly.com/sitemap-index.xml

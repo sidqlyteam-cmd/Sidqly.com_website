@@ -5,9 +5,11 @@ export const KAABA_COORDS = {
 
 export interface QiblaResult {
   bearing: number;
+  exactBearing?: number;
   cardinalDirection: string;
   userLat: number;
   userLng: number;
+  distanceKm?: number;
 }
 
 export interface CoordinateValidationResult {
@@ -94,11 +96,35 @@ export const calculateQiblaDirection = (userLat: number, userLng: number): Qibla
   // Normalize bearing to 0-360
   bearingDeg = (bearingDeg % 360 + 360) % 360;
   const roundedBearing = Math.round(bearingDeg) % 360;
+  const exactBearing = Math.round(bearingDeg * 10) / 10;
+
+  // Great-circle distance to the Kaaba (Haversine formula, Earth radius = 6371 km)
+  const deltaPhi = toRad(KAABA_COORDS.lat - lat);
+  const sinDPhi = Math.sin(deltaPhi / 2);
+  const sinDLambda = Math.sin(deltaLambda / 2);
+  const a = sinDPhi * sinDPhi + Math.cos(phi1) * Math.cos(phi2) * sinDLambda * sinDLambda;
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  const distanceKm = Math.round(6371 * c);
 
   return {
     bearing: roundedBearing,
+    exactBearing,
     cardinalDirection: getCardinalDirection(roundedBearing),
     userLat: lat,
-    userLng: lng
+    userLng: lng,
+    distanceKm
   };
+};
+
+/**
+ * Returns the cumulative target angle that moves from currentAngle to targetAngle
+ * via the shortest arc, preventing 359° -> 0° spin-back in CSS transforms.
+ */
+export const getShortestRotation = (currentAngle: number, targetAngle: number): number => {
+  const normalizedCurrent = ((currentAngle % 360) + 360) % 360;
+  const normalizedTarget = ((targetAngle % 360) + 360) % 360;
+  let delta = normalizedTarget - normalizedCurrent;
+  if (delta > 180) delta -= 360;
+  if (delta < -180) delta += 360;
+  return currentAngle + delta;
 };

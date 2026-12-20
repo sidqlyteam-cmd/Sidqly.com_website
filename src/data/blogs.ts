@@ -58,7 +58,7 @@ export const generateBlogContent = (topicSlug: string) => {
     locationLink = "/locations/united-kingdom";
     locationTitle = "UK Operations Page";
 
-    overview = `Managing <strong>\${topicLower}</strong> is a sacred trust ("Amanah") for mosque administrators. Relying on disorganized paper notes, unverified donation boxes, or direct bank transfer screenshots creates heavy operational strain during Friday prayers, Eid collections, and community fundraisers. Implementing structured <a href="/modules/atiyat-box-management" class="text-emerald-700 font-bold hover:underline">Atiyat box management</a> and modernizing mosque operations ensures complete financial transparency and maintains donor confidence.`;
+    overview = `Managing <strong>${topicLower}</strong> is a sacred trust ("Amanah") for mosque administrators. Relying on disorganized paper notes, unverified donation boxes, or direct bank transfer screenshots creates heavy operational strain during Friday prayers, Eid collections, and community fundraisers. Implementing structured <a href="/modules/atiyat-box-management" class="text-emerald-700 font-bold hover:underline">Atiyat box management</a> and modernizing mosque operations ensures complete financial transparency and maintains donor confidence.`;
 
     steps = `
       <ol class="space-y-4">

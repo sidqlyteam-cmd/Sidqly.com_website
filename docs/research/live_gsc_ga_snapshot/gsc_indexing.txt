@@ -1,0 +1,136 @@
+URL: https://search.google.com/search-console/index?resource_id=sc-domain:sidqly.com
+TITLE: Page indexing
+
+help_outline
+Help
+manage_accounts
+User settings
+	
+notifications
+Messages
+
+home
+Overview
+lightbulb_2
+Insights
+trending_up
+Performance
+keyboard_arrow_down
+search
+URL inspection
+Indexing
+keyboard_arrow_up
+file_copy
+Pages
+account_tree
+Sitemaps
+visibility_off
+Removals
+Experience
+keyboard_arrow_up
+speed
+Core web vitals
+lock
+HTTPS
+Enhancements
+keyboard_arrow_up
+layers
+Breadcrumbs
+Security & Manual Actions
+keyboard_arrow_down
+link_2
+Links
+trophy
+Achievements
+settings
+Settings
+feedback
+Submit feedback
+info
+About Search Console
+PrivacyTerms
+Page indexing
+
+EXPORT
+All known pages
+All submitted pages
+Unsubmitted pages only
+https://sidqly.com/sitemap-ai.xml
+https://www.sidqly.com/sitemap.xml
+Last update: 14/12/2026
+
+Not indexed
+1.83k
+7 reasons
+
+
+Indexed
+56
+
+Impressions
+Pages
+Loading…
+check_circle
+View data about indexed pages
+
+info_filled
+Why pages aren’t indexed
+Pages that aren’t indexed can’t be served on Google
+
+Reason
+	Source
+
+	Validation
+	Trend	
+Pages
+Page with redirect	Website	
+
+Not Started
+		20
+Redirect error	Website	
+
+Not Started
+		2
+Excluded by ‘noindex’ tag	Website	
+
+Not Started
+		1
+Duplicate without user-selected canonical	Website	
+
+Not Started
+		1
+Crawled - currently not indexed	Google systems	
+
+Not Started
+		56
+Not found (404)
+	Website
+	
+
+Started
+	
+	1,663
+
+Discovered – currently not indexed	Google systems	
+
+Started
+		84
+Soft 404	Website	
+N/A
+		0
+Alternative page with proper canonical tag	Website	
+N/A
+		0
+Duplicate, Google chose different canonical than user	Google systems	
+N/A
+		0
+Rows per page:
+5
+10
+25
+50
+100
+250
+500
+1-10 of 10
+

@@ -4,14 +4,14 @@ export const seoData = {
   home: {
     slug: "/",
     title: "Verified Giving & Protected Dignity for Islamic Charities",
-    description: "Sidqly helps mosques, charities, and giving teams manage verified donations, payment review, proof approval, donor updates, and board-ready reporting.",
+    description: "Sidqly is the Islamic operating platform for mosques, charities, and giving teams to manage verified donations, Atiyat box management, manual payment review, proof approval, and board-ready reporting.",
     canonical: "/",
-    focusKeyword: "Islamic giving platform",
-    secondaryKeywords: ["Zakat management software", "Sadaqah tracking", "Qurbani operations"],
+    focusKeyword: "Islamic giving operations platform",
+    secondaryKeywords: ["Islamic operating system", "Zakat management software", "Atiyat box management", "mosque management software", "Qurbani operations"],
     ogTitle: `Verified Giving & Protected Dignity for Islamic Charities | ${brand.name}`,
-    ogDescription: "Sidqly helps mosques, charities, and giving teams manage verified donations, payment review, proof approval, donor updates, and board-ready reporting.",
+    ogDescription: "Sidqly is the Islamic operating platform for mosques, charities, and giving teams to manage verified donations, Atiyat box management, manual payment review, proof approval, and board-ready reporting.",
     twitterTitle: `Verified Giving & Protected Dignity for Islamic Charities | ${brand.name}`,
-    twitterDescription: "Sidqly helps mosques, charities, and giving teams manage verified donations, payment review, proof approval, donor updates, and board-ready reporting.",
+    twitterDescription: "Sidqly is the Islamic operating platform for mosques, charities, and giving teams to manage verified donations, Atiyat box management, manual payment review, proof approval, and board-ready reporting.",
     robots: "index,follow" as const
   },
   pricing: {
@@ -30,14 +30,14 @@ export const seoData = {
   modules: {
     slug: "/modules",
     title: "Modular Operating System",
-    description: "Explore Sidqly's 18 professional modules built for modern Islamic giving, including Manual Payment Review, Zakat Separation, and Donor-Safe Updates.",
+    description: "Explore Sidqly's 25 core modules built for modern Islamic giving, including Atiyat Box Management, Manual Payment Review, Zakat Separation, and Donor-Safe Updates.",
     canonical: "/modules",
     focusKeyword: "Islamic giving modules",
-    secondaryKeywords: ["Zakat management module", "Qurbani module", "donor-safe proof engine"],
+    secondaryKeywords: ["Zakat management module", "Qurbani module", "Atiyat box management", "donor-safe proof engine"],
     ogTitle: `Modular Operating System | ${brand.name}`,
-    ogDescription: "Explore Sidqly's 18 professional modules built for modern Islamic giving, including Manual Payment Review, Zakat Separation, and Donor-Safe Updates.",
+    ogDescription: "Explore Sidqly's 25 core modules built for modern Islamic giving, including Atiyat Box Management, Manual Payment Review, Zakat Separation, and Donor-Safe Updates.",
     twitterTitle: `Modular Operating System | ${brand.name}`,
-    twitterDescription: "Explore Sidqly's 18 professional modules built for modern Islamic giving, including Manual Payment Review, Zakat Separation, and Donor-Safe Updates.",
+    twitterDescription: "Explore Sidqly's 25 core modules built for modern Islamic giving, including Atiyat Box Management, Manual Payment Review, Zakat Separation, and Donor-Safe Updates.",
     robots: "index,follow" as const
   },
   solutions: {

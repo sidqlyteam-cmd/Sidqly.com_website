@@ -6,6 +6,19 @@ import { generateArticleSchema, generateBreadcrumbSchema } from '../../lib/schem
 import { ArrowLeft, Calendar, User, Tag, Clock, Link as LinkIcon, Linkedin, Mail, ChevronRight, CheckCircle2 } from 'lucide-react';
 import { brand } from '../../config/brand';
 
+const OFF_TOPIC_BLOG_SLUGS = new Set([
+  'what-is-geo-generative-engine-optimization',
+  'what-is-llmo-for-saas-websites',
+  'how-ai-search-changes-saas-websites',
+  'how-startups-can-prepare-for-ai-search',
+  'how-to-write-faqs-for-ai-search',
+  'how-to-make-saas-content-easy-for-ai-assistants',
+  'how-to-use-schema-for-saas-seo',
+  'how-to-create-an-llms-txt-file',
+  'how-to-balance-ai-crawling-and-security',
+  'how-sidqly-prepares-public-content-for-ai-search'
+]);
+
 const TOC_ITEMS = [
   { id: 'overview', label: 'Overview' },
   { id: 'the-problem', label: 'The Problem' },
@@ -105,6 +118,7 @@ const BlogPost: React.FC = () => {
         title={post.title}
         description={post.description}
         canonical={`/blog/${post.slug}`}
+        noindex={OFF_TOPIC_BLOG_SLUGS.has(post.slug)}
         schema={articleSchema}
       />
       <script type="application/ld+json">

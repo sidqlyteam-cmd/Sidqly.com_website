@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { calculateQiblaDirection, validateCoordinates, type QiblaResult } from '../../lib/qibla';
+import React, { useState, useEffect, useRef } from 'react';
+import { calculateQiblaDirection, getShortestRotation, validateCoordinates, type QiblaResult } from '../../lib/qibla';
 import { useGeolocation } from '../../hooks/useGeolocation';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Compass, MapPin, AlertCircle, Shield, RefreshCw } from 'lucide-react';
@@ -30,6 +30,11 @@ const QiblaDirectionTool: React.FC<QiblaDirectionToolProps> = ({
   // Manual entry state
   const [manualLat, setManualLat] = useState('');
   const [manualLng, setManualLng] = useState('');
+  const [compassReceivedAbsolute, setCompassReceivedAbsolute] = useState(false);
+
+  // Smooth continuous rotation refs to avoid 359° -> 0° spin-back
+  const dialAngleRef = useRef(0);
+  const arrowAngleRef = useRef(0);
 
   // Handle external coordinates update
   useEffect(() => {
@@ -69,27 +74,61 @@ const QiblaDirectionTool: React.FC<QiblaDirectionToolProps> = ({
   };
 
   useEffect(() => {
-    const handleOrientation = (event: DeviceOrientationEvent) => {
-      let heading: number | null = null;
-      if ('webkitCompassHeading' in event && typeof (event as unknown as { webkitCompassHeading: number }).webkitCompassHeading === 'number') {
-        heading = (event as unknown as { webkitCompassHeading: number }).webkitCompassHeading;
-      } else if (event.alpha !== null) {
-        heading = (360 - event.alpha) % 360;
+    if (!usingCompass) {
+      setCompassReceivedAbsolute(false);
+      return;
+    }
+
+    const extractAbsoluteHeading = (event: DeviceOrientationEvent): number | null => {
+      // iOS Safari provides true magnetic compass heading directly (0 = North, clockwise)
+      const iosEvent = event as DeviceOrientationEvent & {
+        webkitCompassHeading?: number;
+        webkitCompassAccuracy?: number;
+      };
+      if (typeof iosEvent.webkitCompassHeading === 'number' && Number.isFinite(iosEvent.webkitCompassHeading)) {
+        if (typeof iosEvent.webkitCompassAccuracy === 'number' && iosEvent.webkitCompassAccuracy < 0) {
+          return null;
+        }
+        return ((iosEvent.webkitCompassHeading % 360) + 360) % 360;
       }
 
-      if (heading !== null && !isNaN(heading)) {
+      // Android/Chromium: ONLY trust alpha when event.absolute === true.
+      // Relative deviceorientation alpha is arbitrary and causes the arrow to point wrong!
+      if (event.absolute === true && typeof event.alpha === 'number' && Number.isFinite(event.alpha)) {
+        return ((360 - event.alpha) % 360 + 360) % 360;
+      }
+
+      return null;
+    };
+
+    const handleAbsoluteOrientation = (event: DeviceOrientationEvent) => {
+      const heading = extractAbsoluteHeading(event);
+      if (heading !== null) {
+        setCompassReceivedAbsolute(true);
         setDeviceHeading(heading);
       }
     };
 
-    if (usingCompass) {
-      window.addEventListener('deviceorientation', handleOrientation, true);
-    } else {
-      window.removeEventListener('deviceorientation', handleOrientation, true);
+    const handleStandardOrientation = (event: DeviceOrientationEvent) => {
+      // Ignore relative events so the Qibla needle never rotates off an arbitrary zero point
+      const heading = extractAbsoluteHeading(event);
+      if (heading !== null) {
+        setCompassReceivedAbsolute(true);
+        setDeviceHeading(heading);
+      }
+    };
+
+    const hasAbsoluteEvent = 'ondeviceorientationabsolute' in window;
+    if (hasAbsoluteEvent) {
+      window.addEventListener('deviceorientationabsolute', handleAbsoluteOrientation as EventListener, true);
     }
+    window.addEventListener('deviceorientation', handleStandardOrientation, true);
 
     return () => {
-      window.removeEventListener('deviceorientation', handleOrientation, true);
+      if (hasAbsoluteEvent) {
+        window.removeEventListener('deviceorientationabsolute', handleAbsoluteOrientation as EventListener, true);
+      }
+      window.removeEventListener('deviceorientation', handleStandardOrientation, true);
     };
   }, [usingCompass]);
 
@@ -143,7 +182,10 @@ const QiblaDirectionTool: React.FC<QiblaDirectionToolProps> = ({
   const handleReset = () => {
     setQiblaResult(null);
     setUsingCompass(false);
+    setCompassReceivedAbsolute(false);
     setDeviceHeading(null);
+    dialAngleRef.current = 0;
+    arrowAngleRef.current = 0;
     setManualLat('');
     setManualLng('');
     clearError();
@@ -155,10 +197,16 @@ const QiblaDirectionTool: React.FC<QiblaDirectionToolProps> = ({
     geoError.includes('denied') ? t('islamicTools.qibla.locationPermissionDenied') : t('islamicTools.qibla.unableToDetermineLocation')
   ) : null);
 
-  let arrowRotation = qiblaResult?.bearing || 0;
-  if (usingCompass && deviceHeading !== null && qiblaResult) {
-    arrowRotation = (qiblaResult.bearing - deviceHeading + 360) % 360;
-  }
+  const isLiveCompassActive = usingCompass && compassReceivedAbsolute && deviceHeading !== null && qiblaResult !== null;
+  const targetDialRotation = isLiveCompassActive ? -deviceHeading : 0;
+  const targetArrowRotation = qiblaResult
+    ? (isLiveCompassActive ? (qiblaResult.bearing - deviceHeading + 360) % 360 : qiblaResult.bearing)
+    : 0;
+
+  dialAngleRef.current = getShortestRotation(dialAngleRef.current, targetDialRotation);
+  arrowAngleRef.current = getShortestRotation(arrowAngleRef.current, targetArrowRotation);
+  const dialRotation = dialAngleRef.current;
+  const arrowRotation = arrowAngleRef.current;
 
   return (
     <div className={`bg-white p-6 sm:p-8 rounded-3xl border border-gray-100 shadow-sm max-w-2xl mx-auto w-full ${className}`}>
@@ -244,7 +292,7 @@ const QiblaDirectionTool: React.FC<QiblaDirectionToolProps> = ({
            <div className="relative w-48 h-48 mx-auto bg-sidqly-ivory rounded-full border-4 border-gray-100 flex items-center justify-center shadow-inner overflow-hidden shrink-0">
              <div
                className="absolute inset-2 border border-gray-200 rounded-full transition-transform duration-100 ease-out"
-               style={{ transform: usingCompass && deviceHeading !== null ? `rotate(${-deviceHeading}deg)` : 'rotate(0deg)' }}
+               style={{ transform: `rotate(${dialRotation}deg)` }}
              >
                 <span className="absolute top-2 left-1/2 -translate-x-1/2 text-xs font-bold text-gray-400">N</span>
                 <span className="absolute right-2 top-1/2 -translate-y-1/2 text-xs font-bold text-gray-400">E</span>
@@ -267,11 +315,16 @@ const QiblaDirectionTool: React.FC<QiblaDirectionToolProps> = ({
 
            <div>
              <div className="text-4xl sm:text-5xl font-extrabold text-sidqly-navy mb-1">
-               {qiblaResult.bearing}° <span className="text-lg text-gray-400 font-normal">{t('islamicTools.qibla.fromNorth')} ({qiblaResult.cardinalDirection})</span>
+               {(qiblaResult.exactBearing ?? qiblaResult.bearing)}° <span className="text-lg text-gray-400 font-normal">{t('islamicTools.qibla.fromNorth')} ({qiblaResult.cardinalDirection})</span>
              </div>
+             {typeof qiblaResult.distanceKm === 'number' && (
+               <p className="text-xs text-gray-500 mt-1">
+                 Distance to the Kaaba: <span className="font-semibold text-sidqly-navy">{qiblaResult.distanceKm.toLocaleString()} km</span> (True North great-circle bearing)
+               </p>
+             )}
            </div>
 
-           {usingCompass && deviceHeading !== null ? (
+           {isLiveCompassActive ? (
              <p className="text-sm text-sidqly-green-emerald font-semibold">
                {t('islamicTools.qibla.liveCompassActive')}
              </p>

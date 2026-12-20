@@ -33,6 +33,7 @@ export const modules = [
       }
     ],
     internalLinks: [
+      { title: "Sidqly vs Physical Atiyat Boxes", url: "/compare/sidqly-vs-atiyat-box" },
       { title: "Manual Payment Review", url: "/modules/manual-payment-review" },
       { title: "Zakat Fund Separation", url: "/modules/zakat-fund-separation" },
       { title: "AAOIFI Treasury Ledger", url: "/modules/aaoifi-treasury-ledger" },
@@ -44,12 +45,12 @@ export const modules = [
   {
     slug: "manual-payment-review",
     category: "donations-funds",
-    title: "Manual Payment Review & Atiyat Cash Box Reconciliation",
-    desc: "Human-verified bank transfers, screenshots, and mosque Atiyat cash box deposits.",
+    title: "Manual Payment Review & Bank Transfer Verification",
+    desc: "Human-verified bank transfers, IBFT/Raast screenshots, and donation deposit slip reconciliation.",
     quickAnswer: "Sidqly’s manual payment review workflow helps Islamic charities, mosques, and giving teams review donor payment proof before marking a donation, campaign contribution, or fulfillment request as approved.",
     benefit: "Sidqly helps teams record donation/payment submissions and manually review them before confirmation.",
     who: "Finance teams and admin staff.",
-    problem: "Missed bank transfers, fake deposit slips, untracked cash collections in mosque donation boxes, and phantom donations inflating campaign reports.",
+    problem: "Missed bank transfers, fake deposit slips, unverified payment screenshots, and phantom donations inflating campaign reports.",
     workflow: ["Payment submitted via form", "Bank reference or screenshot recorded", "Finance reviewer checks bank statement manually", "Approved, rejected, or correction requested with admin notes", "Status becomes visible to authorized team", "Permanent audit trail remains available"],
     output: "Clear payment confirmation records and campaign finance clarity before work moves forward.",
     disclaimer: "Sidqly supports manual review. It does not claim automatic payment verification unless configured separately.",
@@ -64,6 +65,8 @@ export const modules = [
       }
     ],
     internalLinks: [
+      { title: "Atiyat Box Management Comparison", url: "/compare/sidqly-vs-atiyat-box" },
+      { title: "Atiyat Box Management Module", url: "/modules/atiyat-box-management" },
       { title: "Proof Trust Engine", url: "/modules/proof-trust-engine" },
       { title: "Receipts and Certificates", url: "/modules/receipts-certificates" },
       { title: "Reports and Board Packs", url: "/modules/reports-board-packs" },
@@ -152,6 +155,8 @@ export const modules = [
     keywords: ["Qurbani 2026", "Eid ul Adha", "Bakra Eid", "Qurbani order tracking", "Qurbani certificate", "Qurbani proof", "Qurbani distribution"],
     internalLinks: [
       { title: "Vendor Fulfillment", url: "/modules/vendor-fulfillment" },
+      { title: "Atiyat Box Management Comparison", url: "/compare/sidqly-vs-atiyat-box" },
+      { title: "Atiyat Box Management Module", url: "/modules/atiyat-box-management" },
       { title: "Proof Trust Engine", url: "/modules/proof-trust-engine" },
       { title: "Receipts and Certificates", url: "/modules/receipts-certificates" },
       { title: "Donor Communication", url: "/modules/donor-communication" }
@@ -405,6 +410,7 @@ export const modules = [
       }
     ],
     internalLinks: [
+      { title: "Sidqly vs Physical Atiyat Boxes", url: "/compare/sidqly-vs-atiyat-box" },
       { title: "Manual Payment Review", url: "/modules/manual-payment-review" },
       { title: "Zakat Fund Separation", url: "/modules/zakat-fund-separation" },
       { title: "Pricing", url: "/pricing" }
@@ -440,6 +446,8 @@ export const modules = [
       }
     ],
     internalLinks: [
+      { title: "Atiyat Box Management Comparison", url: "/compare/sidqly-vs-atiyat-box" },
+      { title: "Atiyat Box Management Module", url: "/modules/atiyat-box-management" },
       { title: "Proof Trust Engine", url: "/modules/proof-trust-engine" },
       { title: "Zakat Fund Separation", url: "/modules/zakat-fund-separation" },
       { title: "Organization Inquiry", url: "/book-demo" }
@@ -470,6 +478,7 @@ export const modules = [
       }
     ],
     internalLinks: [
+      { title: "Sidqly vs Physical Atiyat Boxes", url: "/compare/sidqly-vs-atiyat-box" },
       { title: "Manual Payment Review", url: "/modules/manual-payment-review" },
       { title: "Reports and Board Packs", url: "/modules/reports-board-packs" },
       { title: "Contact Sales", url: "/contact-sales" }

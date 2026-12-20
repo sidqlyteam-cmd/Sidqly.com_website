@@ -12,6 +12,10 @@ const NamazTimingsPage: React.FC = () => {
       a: "Jummah (Friday congregation) prayer takes place during the regular Dhuhr prayer window, beginning immediately after the sun passes its zenith (solar noon / Zawal). Mosques typically begin the Friday Khutbah (sermon) 15 to 30 minutes after Zawal, followed by the two-rak'ah congregational prayer."
     },
     {
+      q: "What is Nisf al-Layl and how do I find tonight's Isha end time?",
+      a: "Nisf al-Layl (Islamic midnight) is the exact midpoint between tonight's Maghrib (sunset) and tomorrow's Fajr (true dawn). Enter your city in the Isha End Time Calculator above to see tonight's exact Nisf al-Layl deadline for praying Isha."
+    },
+    {
       q: "How do you calculate the end time for Isha prayer (Islamic midnight)?",
       a: "According to authentic hadiths (Sahih Muslim), the preferred time for Isha prayer ends at the midpoint of the Islamic night (Nisf al-Layl). Islamic midnight is calculated by taking the exact total duration between Maghrib (sunset) and Fajr (true dawn), dividing it in half, and adding that duration to the Maghrib start time. This is different from 12:00 AM clock midnight."
     },
@@ -32,8 +36,8 @@ const NamazTimingsPage: React.FC = () => {
         "@type": "WebPage",
         "@id": `${brand.domain}/namaz-timings#webpage`,
         "url": `${brand.domain}/namaz-timings`,
-        "name": "Namaz Timings, Jummah Prayer Times & Isha End Time Calculator | Sidqly",
-        "description": "Accurate location-based Namaz timings, Jummah khutbah schedules, Qibla compass, and Isha end time (Islamic midnight) calculator for daily prayer planning.",
+        "name": "Namaz Timings & Isha End Time Calculator (Nisf al-Layl) | Sidqly",
+        "description": "Free location-based Namaz timings, Isha end time calculator (Nisf al-Layl / Islamic midnight), Jummah prayer schedules, and Qibla compass for daily salah.",
         "breadcrumb": {
           "@type": "BreadcrumbList",
           "itemListElement": [
@@ -61,8 +65,8 @@ const NamazTimingsPage: React.FC = () => {
   return (
     <>
       <SEO
-        title="Namaz Timings, Jummah Prayer Times & Isha End Time Calculator | Sidqly"
-        description="Accurate location-based Namaz timings, Jummah khutbah schedules, Qibla compass, and Isha end time (Islamic midnight) calculator for daily prayer planning."
+        title="Namaz Timings & Isha End Time Calculator (Nisf al-Layl) | Sidqly"
+        description="Free location-based Namaz timings, Isha end time calculator (Nisf al-Layl / Islamic midnight), Jummah prayer schedules, and Qibla compass for daily salah."
         canonical="/namaz-timings"
         schema={schema}
       />
@@ -75,7 +79,7 @@ const NamazTimingsPage: React.FC = () => {
               Daily Salah & Congregation Logistics
             </span>
             <h1 className="text-3xl md:text-5xl font-extrabold text-sidqly-navy mb-4">
-              Namaz Timings & Prayer Planner
+              Namaz Timings & Isha End Time Calculator
             </h1>
             <p className="text-lg text-gray-600 leading-relaxed">
               Calculate verified local prayer times, Friday Jummah schedules, and Islamic midnight deadlines to plan your worship, mosque programs, and field operations.
@@ -120,7 +124,7 @@ const NamazTimingsPage: React.FC = () => {
               <div className="w-12 h-12 bg-emerald-100 text-emerald-800 rounded-2xl flex items-center justify-center mb-4">
                 <Moon size={22} />
               </div>
-              <h2 className="text-xl font-bold text-sidqly-navy mb-3">Isha End Time & Islamic Midnight</h2>
+              <h2 className="text-xl font-bold text-sidqly-navy mb-3">Isha End Time Calculator (Nisf al-Layl)</h2>
               <p className="text-xs text-gray-600 leading-relaxed mb-4">
                 Unlike clock midnight (12:00 AM), Islamic midnight (<em>Nisf al-Layl</em>) marks the halfway point of the night between sunset (Maghrib) and true dawn (Fajr).
               </p>
@@ -149,6 +153,19 @@ const NamazTimingsPage: React.FC = () => {
                   <p className="text-xs text-gray-600 leading-relaxed">{faq.a}</p>
                 </div>
               ))}
+            </div>
+            <div className="mt-6 pt-6 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <p className="text-xs text-gray-600">
+                Managing a mosque or Islamic center? Organize Jummah collections, Atiyat cash boxes, and Zakat operations in one place.
+              </p>
+              <div className="flex flex-wrap gap-3 shrink-0">
+                <Link to="/use-cases/mosques" className="text-xs font-bold text-sidqly-green-deep hover:underline inline-flex items-center gap-1">
+                  Mosque Donation Software <ArrowRight size={14} />
+                </Link>
+                <Link to="/compare/sidqly-vs-atiyat-box" className="text-xs font-bold text-sidqly-navy hover:underline inline-flex items-center gap-1">
+                  Atiyat Box Management <ArrowRight size={14} />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
