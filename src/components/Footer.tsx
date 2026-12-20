@@ -14,7 +14,7 @@ const Footer: React.FC = () => {
     window.dispatchEvent(new CustomEvent('open-search'));
   };
 
-  const popularSearches = ['Qibla', 'Namaz Timings', 'Zakat Calculator', 'Islamic Calendar', 'Qurbani', 'Ramadan Planner', 'Newsroom', 'Press Releases', 'Media Kit', 'Brand Assets', 'Reports'];
+  const popularSearches = ['Atiyat Box', 'Qibla', 'Namaz Timings', 'Zakat Calculator', 'Islamic Calendar', 'Qurbani', 'Ramadan Planner', 'Newsroom', 'Press Releases', 'Media Kit', 'Brand Assets', 'Reports'];
 
   return (
     <footer className="bg-slate-50 text-slate-700 border-t border-slate-200 pt-20 pb-12">
@@ -98,7 +98,9 @@ const Footer: React.FC = () => {
                       <li><Link to={getLocalizedPath('/guided-pilot')} className="hover:text-sidqly-green-emerald transition-colors font-bold text-sidqly-green-deep">{t('nav.guidedPilot', 'Guided Pilot')}</Link></li>
                       <li><Link to={getLocalizedPath('/data-migration')} className="hover:text-sidqly-green-deep transition-colors">{t('nav.dataMigration', 'Data Migration')}</Link></li>
                       <li><Link to={getLocalizedPath('/contact-sales')} className="hover:text-sidqly-green-deep transition-colors">{t('nav.contactSales', 'Contact Sales')}</Link></li>
+                      <li><Link to={getLocalizedPath('/modules/atiyat-box-management')} className="hover:text-sidqly-green-deep transition-colors font-semibold text-slate-700">Atiyat Box Management</Link></li>
                       <li><Link to={getLocalizedPath('/compare')} className="hover:text-sidqly-green-deep transition-colors">{t('nav.compare', 'Compare')}</Link></li>
+                      <li><Link to={getLocalizedPath('/alternatives')} className="hover:text-sidqly-green-deep transition-colors">Alternatives</Link></li>
                       <li><Link to={getLocalizedPath('/request-organization')} className="hover:text-sidqly-green-deep transition-colors">Request Organization</Link></li>
                    </ul>
                 </div>
@@ -147,6 +149,8 @@ const Footer: React.FC = () => {
                       <li><Link to={getLocalizedPath('/use-cases/donors')} className="hover:text-sidqly-green-deep transition-colors">Donors</Link></li>
                       <li><Link to={getLocalizedPath('/use-cases/volunteers')} className="hover:text-sidqly-green-deep transition-colors">Volunteers</Link></li>
                       <li><Link to={getLocalizedPath('/use-cases/vendors')} className="hover:text-sidqly-green-deep transition-colors">Vendors</Link></li>
+                      <li><Link to={getLocalizedPath('/use-cases/board-reporting-teams')} className="hover:text-sidqly-green-deep transition-colors">Board & Reporting Teams</Link></li>
+                      <li><Link to={getLocalizedPath('/use-cases/community-request-organization')} className="hover:text-sidqly-green-deep transition-colors">Community Request Orgs</Link></li>
                    </ul>
                 </div>
                 <div>
@@ -159,6 +163,8 @@ const Footer: React.FC = () => {
                       <li><Link to={getLocalizedPath('/legal/refund-policy')} className="hover:text-sidqly-green-deep transition-colors">Refund Policy</Link></li>
                       <li><Link to={getLocalizedPath('/billing')} className="hover:text-sidqly-green-deep transition-colors">Billing & Payments</Link></li>
                       <li><Link to={getLocalizedPath('/accessibility')} className="hover:text-sidqly-green-deep transition-colors">Accessibility</Link></li>
+                      <li><Link to={getLocalizedPath('/help')} className="hover:text-sidqly-green-deep transition-colors">Help Center</Link></li>
+                      <li><Link to={getLocalizedPath('/status')} className="hover:text-sidqly-green-deep transition-colors">System Status</Link></li>
                       <li><Link to={getLocalizedPath('/contact')} className="hover:text-sidqly-green-deep transition-colors">Contact</Link></li>
                    </ul>
                 </div>
@@ -201,18 +207,26 @@ const Footer: React.FC = () => {
            </div>
         </div>
 
-        <div className="pt-6 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="flex items-center gap-4">
-             <div className="flex items-center gap-2 text-sidqly-green-deep font-bold text-xs">
-                <Shield size={15} className="text-sidqly-green-emerald" /> <span>Amanah-Safe Engine</span>
-             </div>
-             <div className="w-1.5 h-1.5 rounded-full bg-slate-300"></div>
-             <div className="flex items-center gap-2 text-sidqly-green-deep font-bold text-xs">
-                <Globe size={15} className="text-sidqly-green-emerald" /> <span>Global Standard</span>
-             </div>
+        <div className="pt-6 border-t border-slate-200 flex flex-col gap-4">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-4">
+               <div className="flex items-center gap-2 text-sidqly-green-deep font-bold text-xs">
+                  <Shield size={15} className="text-sidqly-green-emerald" /> <span>Amanah-Safe Engine</span>
+               </div>
+               <div className="w-1.5 h-1.5 rounded-full bg-slate-300 hidden sm:block"></div>
+               <div className="flex items-center gap-2 text-sidqly-green-deep font-bold text-xs">
+                  <Globe size={15} className="text-sidqly-green-emerald" /> <span>Global Standard</span>
+               </div>
+               <div className="w-1.5 h-1.5 rounded-full bg-slate-300 hidden sm:block"></div>
+               <a href="/llms.txt" className="text-xs font-semibold text-slate-500 hover:text-sidqly-green-deep transition-colors">AI / LLMs Guide</a>
+               <a href="/sitemap.xml" className="text-xs font-semibold text-slate-500 hover:text-sidqly-green-deep transition-colors">XML Sitemap</a>
+            </div>
+            <p className="text-slate-500 text-xs font-semibold tracking-wide">
+              © {currentYear} {brand.name} Operations. {t('common.allRightsReserved', 'All rights reserved.')}
+            </p>
           </div>
-          <p className="text-slate-500 text-xs font-semibold tracking-wide">
-            © {currentYear} {brand.name} Operations. {t('common.allRightsReserved', 'All rights reserved.')}
+          <p className="text-[11px] text-slate-400 text-center md:text-left leading-relaxed">
+            Sidqly is operational SaaS software for Islamic giving workflows — not a bank, payment processor, fatwa authority, or legal/tax advisor. Organizations retain full control over their own Shariah governance, financial audits, and regulatory compliance.
           </p>
         </div>
       </div>
