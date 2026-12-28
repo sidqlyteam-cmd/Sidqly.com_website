@@ -1076,8 +1076,8 @@ blogPosts.push({
 
 blogPosts.push({
   slug: "atiyat-box-management-guide-for-mosques",
-  title: "Atiyat Box Management: Best Practices for Mosque Cash Collections, Dual-Key Counting & Audit Compliance",
-  description: "A complete operational guide for mosque trustees on managing physical donation boxes (Atiyat), dual-trustee counting protocols, tamper seals, and cash-to-bank reconciliation.",
+  title: "Atiyat Box Management Guide: Dual-Key Counting & Audits",
+  description: "Step-by-step SOP for mosques managing physical Atiyat donation boxes: dual-trustee opening, tamper seals, denomination tally sheets & bank reconciliation.",
   category: "Mosque Operations",
   date: "2026-10-26",
   modifiedDate: "2026-10-26",

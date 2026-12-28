@@ -1,6 +1,5 @@
 import React from 'react';
 import SEO from '../components/SEO';
-import { brand } from '../config/brand';
 import { CheckCircle, Clock, ShieldCheck } from 'lucide-react';
 
 const Status: React.FC = () => {

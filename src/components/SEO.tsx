@@ -31,7 +31,7 @@ const SEO: React.FC<SEOProps> = ({
   ogDescription,
   twitterTitle,
   twitterDescription,
-  robots = "index,follow",
+  robots = "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
   ogType = "website",
   schema,
   noindex
@@ -75,16 +75,20 @@ const SEO: React.FC<SEOProps> = ({
       <meta name="robots" content={noindex ? "noindex,follow" : robots} />
       {focusKeyword && <meta name="keywords" content={[focusKeyword, ...(secondaryKeywords || [])].join(', ')} />}
 
+      <meta property="og:site_name" content={brand.name} />
       <meta property="og:title" content={ogTitle || fullTitle} />
       <meta property="og:description" content={ogDescription || description} />
       <meta property="og:type" content={ogType} />
       <meta property="og:url" content={url} />
-      <meta property="og:image" content={`${brand.domain}/brand/sidqly-og.svg`} />
+      <meta property="og:image" content={`${brand.domain}/brand/sidqly-og.png`} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={`${brand.name} — Verified Giving & Protected Dignity`} />
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={twitterTitle || ogTitle || fullTitle} />
       <meta name="twitter:description" content={twitterDescription || ogDescription || description} />
-      <meta name="twitter:image" content={`${brand.domain}/brand/sidqly-og.svg`} />
+      <meta name="twitter:image" content={`${brand.domain}/brand/sidqly-og.png`} />
 
       {schema && (
         <script type="application/ld+json">

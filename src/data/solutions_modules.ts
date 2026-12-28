@@ -2,8 +2,8 @@ export const modules = [
   {
     slug: "atiyat-box-management",
     category: "donations-funds",
-    title: "Atiyat Box & Mosque Cash Donation Management",
-    desc: "Dual-key physical donation box counting, tamper seal tracking, and cash-to-bank deposit reconciliation.",
+    title: "Atiyat Box Management Software for Mosques",
+    desc: "Manage mosque Atiyat boxes with dual-key counting, tamper-seal logs, Zakat separation & bank deposit reconciliation. Audit-ready PDF vouchers.",
     quickAnswer: "Sidqly's Atiyat Box Management module provides mosques and Islamic centers with a secure, auditable workflow for collecting, counting, and depositing physical cash donations with dual-trustee signoffs.",
     benefit: "Eliminates cash mishandling risks, enforces dual-key counting protocols, and creates an audit-ready bridge between physical cash boxes and bank deposits.",
     who: "Mosque trustees, treasury volunteers, finance committees, and custodial staff.",
@@ -45,8 +45,8 @@ export const modules = [
   {
     slug: "manual-payment-review",
     category: "donations-funds",
-    title: "Manual Payment Review & Bank Transfer Verification",
-    desc: "Human-verified bank transfers, IBFT/Raast screenshots, and donation deposit slip reconciliation.",
+    title: "Manual Payment Review & Atiyat Box Cash Verification",
+    desc: "Verify bank transfer screenshots, IBFT/Raast receipts, and Atiyat box deposit slips in one audit-ready queue before approving donations.",
     quickAnswer: "Sidqly’s manual payment review workflow helps Islamic charities, mosques, and giving teams review donor payment proof before marking a donation, campaign contribution, or fulfillment request as approved.",
     benefit: "Sidqly helps teams record donation/payment submissions and manually review them before confirmation.",
     who: "Finance teams and admin staff.",
