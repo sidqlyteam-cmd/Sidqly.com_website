@@ -6,6 +6,7 @@ import { useCases } from '../../data/useCases';
 import { brand } from '../../config/brand';
 import { generateServiceSchema, generateBreadcrumbSchema } from '../../lib/schema';
 import ManualPaymentReview from '../../components/diagrams/ManualPaymentReview';
+import { BrandedVisualBanner } from '../../components/BrandedShowcase';
 
 const UseCaseDetail: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -88,6 +89,16 @@ const UseCaseDetail: React.FC = () => {
       </section>
 
       {/* Problem & Solution */}
+      <section className="py-10 bg-sidqly-ivory border-b border-slate-100">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <BrandedVisualBanner
+            visual="who-we-serve"
+            eyebrowOverride={useCase.audience}
+            titleOverride={useCase.title}
+            captionOverride={useCase.heroSummary}
+          />
+        </div>
+      </section>
       <section className="py-20 bg-white">
          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-16">

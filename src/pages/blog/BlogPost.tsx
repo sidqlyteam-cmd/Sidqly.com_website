@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import SEO from '../../components/SEO';
+import { BRAND_VISUALS, type BrandVisualKey } from '../../components/BrandedShowcase';
 import { allBlogPosts } from '../../data/blog_regional';
 import { generateArticleSchema, generateBreadcrumbSchema } from '../../lib/schema';
 import { ArrowLeft, Calendar, User, Tag, Clock, Link as LinkIcon, Linkedin, Mail, ChevronRight, CheckCircle2 } from 'lucide-react';
@@ -165,6 +166,23 @@ const BlogPost: React.FC = () => {
                 <a href={`mailto:?subject=${encodeURIComponent(post.title)}&body=${encodeURIComponent(shareUrl)}`} className="p-2.5 bg-slate-50 hover:bg-slate-100 text-slate-600 rounded-full border border-slate-200 transition-colors"><Mail size={16} /></a>
               </div>
             </div>
+
+            {(() => {
+              const cat = (post.category || '').toLowerCase();
+              const slugL = (post.slug || '').toLowerCase();
+              let key: BrandVisualKey = 'hero-ecosystem';
+              if (cat.includes('mosque') || slugL.includes('atiyat') || slugL.includes('cash') || slugL.includes('zakat')) key = 'atiyat-trust';
+              else if (slugL.includes('ramadan') || slugL.includes('qurbani') || slugL.includes('dignity') || slugL.includes('proof')) key = 'field-dignity';
+              else if (slugL.includes('qibla') || slugL.includes('namaz') || slugL.includes('hijri') || slugL.includes('ai')) key = 'global-utilities';
+              else if (cat.includes('region') || cat.includes('global') || slugL.includes('uk') || slugL.includes('europe') || slugL.includes('south-asia')) key = 'who-we-serve';
+              else if (cat.includes('report') || cat.includes('governance') || slugL.includes('how-to')) key = 'how-we-serve';
+              const v = BRAND_VISUALS[key];
+              return (
+                <div className="mt-8 rounded-3xl overflow-hidden border border-slate-200 shadow-sm aspect-[16/9] bg-slate-50">
+                  <img src={v.src} alt={v.alt} className="w-full h-full object-cover" />
+                </div>
+              );
+            })()}
           </header>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-20 items-start">

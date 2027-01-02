@@ -4,6 +4,7 @@ import SEO from '../../components/SEO';
 import { brand } from '../../config/brand';
 import { CheckCircle2, XCircle, Shield, ChevronDown, ArrowRight, Workflow, Layers } from 'lucide-react';
 import { generateBreadcrumbSchema, generateFAQSchema } from '../../lib/schema';
+import { BrandedVisualBanner } from '../../components/BrandedShowcase';
 import { comparisons } from '../../data/comparisons';
 
 const CompareDetail: React.FC = () => {
@@ -70,6 +71,17 @@ const CompareDetail: React.FC = () => {
               {displayDescription}
             </p>
           </div>
+
+          {comparisonData && (
+             <div className="mb-12 max-w-5xl mx-auto">
+               <BrandedVisualBanner
+                 visual={comparisonData.slug.includes('atiyat') ? 'atiyat-trust' : 'how-we-serve'}
+                 eyebrowOverride={isAlternative ? 'Software Alternatives Guide' : 'Side-by-Side Comparison'}
+                 titleOverride={displayTitle}
+                 captionOverride={displayDescription}
+               />
+             </div>
+          )}
 
           {comparisonData && (
              <div className="mb-20 max-w-4xl mx-auto">

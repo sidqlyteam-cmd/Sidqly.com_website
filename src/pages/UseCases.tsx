@@ -7,6 +7,7 @@ import { brand } from '../config/brand';
 import { generateCollectionSchema } from '../lib/schema';
 import ProofTrustEngine from '../components/diagrams/ProofTrustEngine';
 import ManualPaymentReview from '../components/diagrams/ManualPaymentReview';
+import { BrandedVisualBanner } from '../components/BrandedShowcase';
 
 const UseCases: React.FC = () => {
   const schema = {
@@ -60,6 +61,12 @@ const UseCases: React.FC = () => {
       </section>
 
       {/* Trust Strip */}
+      <section className="py-12 bg-white border-b border-slate-100">
+         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <BrandedVisualBanner visual="who-we-serve" />
+         </div>
+      </section>
+
       <section className="py-8 bg-sidqly-ivory border-b border-gray-100">
          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-wrap justify-center gap-8 md:gap-16 text-sm font-bold text-gray-500">

@@ -4,6 +4,7 @@ import { brand } from '../../config/brand';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Link } from 'react-router-dom';
 import { Calendar, Compass, CloudSun, Moon, Gift, Heart, BookOpen, Clock, Activity, Calculator, ArrowRight, Languages } from 'lucide-react';
+import { BrandedVisualBanner } from '../../components/BrandedShowcase';
 
 const IslamicUtilitiesPage: React.FC = () => {
   const { t, dir } = useLanguage();
@@ -52,6 +53,10 @@ const IslamicUtilitiesPage: React.FC = () => {
             <p className="text-lg text-gray-600 mb-4">
               {t('islamicTools.utilitiesHub.subtitle')}
             </p>
+          </div>
+
+          <div className="mb-12 max-w-5xl mx-auto">
+            <BrandedVisualBanner visual="global-utilities" dark />
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">

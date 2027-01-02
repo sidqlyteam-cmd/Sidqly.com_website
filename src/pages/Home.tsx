@@ -4,6 +4,7 @@ import { ArrowRight, Layout, ShieldCheck, BarChart3, Globe, Sparkles, QrCode, La
 import SEO from '../components/SEO';
 import { brand } from '../config/brand';
 import TrustPillars from '../components/diagrams/TrustPillars';
+import { GrowthStoryShowcase } from '../components/BrandedShowcase';
 import OperatingJourney from '../components/diagrams/OperatingJourney';
 import { WorkflowVisualizer } from '../components/ui/WorkflowVisualizer';
 import ManualPaymentReview from '../components/diagrams/ManualPaymentReview';
@@ -207,6 +208,9 @@ const Home: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Interactive Visual Story: What We Grew Into, Who We Serve, How We Serve */}
+      <GrowthStoryShowcase />
 
       {/* What We've Built for You: Sidqly 2.0 Feature Pillars */}
       <section className="py-20 bg-white border-b border-slate-200">

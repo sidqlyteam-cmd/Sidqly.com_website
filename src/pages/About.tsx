@@ -2,6 +2,7 @@ import React from 'react';
 import SEO from '../components/SEO';
 import { brand } from '../config/brand';
 import { ShieldCheck, Heart, BarChart } from 'lucide-react';
+import { BrandedVisualBanner } from '../components/BrandedShowcase';
 
 const About: React.FC = () => {
   return (
@@ -28,11 +29,12 @@ const About: React.FC = () => {
 
           <div className="grid md:grid-cols-2 gap-16 items-center mb-32">
              <div className="relative">
-                <div className="aspect-square bg-gradient-to-br from-emerald-50 via-teal-50 to-emerald-100/60 border border-emerald-200/80 rounded-[60px] flex items-center justify-center p-12 overflow-hidden shadow-sm">
-                   <div className="absolute inset-0 opacity-20">
-                      <div className="absolute top-0 right-0 w-full h-full bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-sidqly-green-soft via-transparent to-transparent"></div>
-                   </div>
-                   <img src="/brand/sidqly-mark.svg" alt="Sidqly Mark" className="w-48 h-48 relative z-10" />
+                <div className="aspect-[16/10] bg-emerald-50 border border-emerald-200/80 rounded-[40px] overflow-hidden shadow-lg">
+                   <img
+                     src="/images/brand/hero-ecosystem.jpg"
+                     alt="Sidqly 2.0 Amanah Operating System connecting mosques, treasury vaults, field relief, education, and corporate CSR"
+                     className="w-full h-full object-cover"
+                   />
                 </div>
                 <div className="absolute -bottom-8 -right-8 bg-white p-8 rounded-3xl shadow-2xl border border-gray-100 max-w-xs hidden lg:block">
                    <p className="text-sidqly-navy font-bold leading-tight mb-4 text-lg italic">
@@ -55,6 +57,11 @@ const About: React.FC = () => {
                    </p>
                 </div>
              </div>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-8 mb-24">
+             <BrandedVisualBanner visual="who-we-serve" />
+             <BrandedVisualBanner visual="how-we-serve" />
           </div>
 
           <div className="grid md:grid-cols-3 gap-12 mb-32">

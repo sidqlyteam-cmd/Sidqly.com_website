@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { generateServiceSchema, generateBreadcrumbSchema, generateHowToSchema, generateFAQSchema } from '../../lib/schema';
 import ModuleWorkflowDiagram from '../../components/ModuleWorkflowDiagram';
+import { BrandedVisualBanner, type BrandVisualKey } from '../../components/BrandedShowcase';
 
 const categoriesMap: Record<string, string> = {
   "donations-funds": "Donations & Funds",
@@ -409,6 +410,27 @@ const ModuleDetail: React.FC = () => {
                   </div>
                 </div>
               </div>
+            </div>
+          </section>
+
+          {/* Branded Category Visual Banner */}
+          <section className="py-10 bg-sidqly-ivory border-t border-gray-100">
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+              <BrandedVisualBanner
+                visual={
+                  ((): BrandVisualKey => {
+                    if (['donations-funds', 'governance-audit'].includes(moduleData.category)) return 'atiyat-trust';
+                    if (['programs-fulfillment', 'dignity-relief', 'proof-privacy-trust'].includes(moduleData.category)) return 'field-dignity';
+                    if (['community-empowerment', 'education-maktaba', 'corporate-partnerships'].includes(moduleData.category)) return 'who-we-serve';
+                    if (['worship-inclusion'].includes(moduleData.category)) return 'global-utilities';
+                    if (['reporting-management', 'launch-support'].includes(moduleData.category)) return 'how-we-serve';
+                    return 'hero-ecosystem';
+                  })()
+                }
+                eyebrowOverride={categoryName || 'Sidqly Module'}
+                titleOverride={moduleData.title}
+                captionOverride={moduleData.desc}
+              />
             </div>
           </section>
 

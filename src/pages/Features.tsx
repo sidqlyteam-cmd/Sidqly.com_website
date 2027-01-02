@@ -5,6 +5,7 @@ import { brand } from '../config/brand';
 import { CheckCircle2, Shield, Users, BarChart, Zap, Globe } from 'lucide-react';
 import OperatingJourney from '../components/diagrams/OperatingJourney';
 import ManualPaymentReview from '../components/diagrams/ManualPaymentReview';
+import { BrandedVisualBanner } from '../components/BrandedShowcase';
 import { generateWebPageSchema, generateServiceSchema, generateBreadcrumbSchema } from '../lib/schema';
 
 const Features: React.FC = () => {
@@ -84,6 +85,9 @@ const Features: React.FC = () => {
           <p className="text-xs sm:text-sm text-slate-700 bg-white border border-slate-200 rounded-2xl px-5 py-3 max-w-2xl mx-auto mb-14 text-center font-medium shadow-xs">
             <strong className="text-sidqly-navy">B2B SaaS Software Only:</strong> Sidqly is a digital business management platform delivered at <span className="font-mono text-emerald-800 font-semibold">app.sidqly.com</span>. We never collect, hold, or process donations or third-party funds.
           </p>
+          <div className="mb-14 max-w-5xl mx-auto">
+            <BrandedVisualBanner visual="hero-ecosystem" />
+          </div>
           <OperatingJourney />
         </div>
       </section>

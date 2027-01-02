@@ -7,6 +7,7 @@ import {
   HeartHandshake, Coins, ArrowRight, Layers, Award, Lock, HelpCircle
 } from 'lucide-react';
 import SEO from '../components/SEO';
+import { BrandedVisualBanner } from '../components/BrandedShowcase';
 import { generateCollectionSchema, generateItemListSchema, generateBreadcrumbSchema, generateFAQSchema } from '../lib/schema';
 import { modules } from '../data/solutions_modules';
 
@@ -208,6 +209,10 @@ const Modules: React.FC = () => {
               <div className="text-xs font-bold text-gray-500 uppercase tracking-wider">Hardware / IoT Lock-in</div>
               <p className="text-[11px] text-gray-400 mt-1">100% Cloud Web & Mobile</p>
             </div>
+          </div>
+
+          <div className="mt-12 max-w-5xl mx-auto">
+            <BrandedVisualBanner visual="atiyat-trust" />
           </div>
         </div>
       </section>
